@@ -1,0 +1,21 @@
+Product,Sales,Units Sold,Month,Region
+Laptop,5000,12,January,North
+Desktop,3500,8,January,South
+Monitor,2000,25,January,East
+Keyboard,800,50,January,West
+Laptop,6200,15,February,North
+Desktop,4100,10,February,South
+Monitor,2300,28,February,East
+Keyboard,950,55,February,West
+Laptop,7100,18,March,North
+Desktop,4800,12,March,South
+Monitor,2600,32,March,East
+Keyboard,1100,60,March,West
+Laptop,8500,22,April,North
+Desktop,5500,14,April,South
+Monitor,3100,38,April,East
+Keyboard,1300,70,April,West
+Laptop,9200,25,May,North
+Desktop,6100,16,May,South
+Monitor,3500,42,May,East
+Keyboard,1500,75,May,West

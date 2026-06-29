@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsightEngine | Smart Analytics Dashboard</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Top Announcement Bar -->
+    <div class="top-announcement-bar">
+        <span class="announcement-text">Smart Analytics</span>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-title">InsightEngine</h1>
+            <p class="sidebar-subtitle">Data Intelligence</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link">
+                <span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="material-symbols-outlined">database</span>
+                Data Sources
+            </a>
+            <a href="#" class="sidebar-link active">
+                <span class="material-symbols-outlined">insights</span>
+                Analytics
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn-new-analysis" id="btnReset">New Analysis</button>
+            <a href="#" class="sidebar-link-footer">
+                <span class="material-symbols-outlined">menu_book</span>
+                Documentation
+            </a>
+            <a href="#" class="sidebar-link-footer">
+                <span class="material-symbols-outlined">contact_support</span>
+                Support
+            </a>
+        </div>
+    </aside>
+
+    <!-- Top AppBar -->
+    <header class="top-appbar">
+        <div class="appbar-left">
+            <h2 class="appbar-title">Analytics Workspace</h2>
+        </div>
+        <div class="appbar-right">
+            <div class="search-container">
+                <span class="material-symbols-outlined">search</span>
+                <input type="text" placeholder="Search parameters..." class="search-input">
+            </div>
+            <div class="appbar-icons">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="material-symbols-outlined">help_outline</span>
+            </div>
+            <button class="btn-export">Export Report</button>
+            <div class="user-profile"></div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="content-wrapper">
+            <!-- Section 1: Data Source & Table -->
+            <section class="content-section">
+                <div class="section-header">
+                    <div>
+                        <span class="section-label">Core Input</span>
+                        <h3 class="section-title">Data Source</h3>
+                    </div>
+                </div>
+
+                <!-- CSV Upload Component -->
+                <div class="upload-area" id="uploadArea">
+                    <span class="material-symbols-outlined upload-icon">cloud_upload</span>
+                    <p class="upload-title">Upload your dataset</p>
+                    <p class="upload-subtitle">Drop your CSV or Excel file here to begin your analysis.</p>
+                    <button class="btn-select-file">Select File</button>
+                    <input type="file" id="fileInput" accept=".csv" hidden>
+                </div>
+
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Processing your file...</p>
+                </div>
+
+                <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+                <!-- Sample Data Table -->
+                <div class="data-table-section" id="tableSection" style="display: none;">
+                    <div class="table-header">
+                        <span class="table-label">Dataset Preview - <span id="fileName"></span></span>
+                        <div class="table-actions">
+                            <button class="table-action-btn">
+                                <span class="material-symbols-outlined">filter_list</span>
+                            </button>
+                            <button class="table-action-btn">
+                                <span class="material-symbols-outlined">download</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="dataTable">
+                            <thead>
+                                <tr id="headerRow"></tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <p>Total Rows: <span id="totalRows">0</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: API Key Configuration -->
+            <section class="content-section" id="apiKeySection" style="display: none;">
+                <div class="section-header">
+                    <span class="section-label">Configuration</span>
+                    <h3 class="section-title">API Key Setup</h3>
+                </div>
+                <div class="api-key-container">
+                    <label class="api-key-label">Enter your OpenAI API Key</label>
+                    <div class="api-key-wrapper">
+                        <input type="password" id="apiKeyInput" placeholder="sk-..." class="api-key-input">
+                        <button class="btn-save-key" id="btnSaveAPIKey">Save Key</button>
+                    </div>
+                    <span class="api-status" id="apiStatus"></span>
+                </div>
+            </section>
+
+            <!-- Section 3: AI Intelligence Prompt -->
+            <section class="content-section" id="visualizationSection" style="display: none;">
+                <div class="section-header">
+                    <span class="section-label">Semantic Layer</span>
+                    <h3 class="section-title">AI Intelligence</h3>
+                </div>
+                <div class="ai-prompt-container">
+                    <div class="ai-header">
+                        <span class="material-symbols-outlined ai-icon">psychology</span>
+                    </div>
+                    <label class="ai-label">Ask a question about your data...</label>
+                    <textarea id="queryPrompt" class="query-prompt" placeholder="Example: Show me a bar chart with Variable X and Variable Y" rows="3"></textarea>
+                    <div class="suggested-questions" id="suggestedQuestions" style="display: none;">
+                        <p class="suggestions-label">Suggested questions:</p>
+                        <div class="suggestions-grid">
+                            <button class="suggestion-btn" id="suggestion1"></button>
+                            <button class="suggestion-btn" id="suggestion2"></button>
+                            <button class="suggestion-btn" id="suggestion3"></button>
+                        </div>
+                    </div>
+                    <div class="ai-footer">
+                        <div class="ai-actions">
+                            <span class="material-symbols-outlined">auto_awesome</span>
+                            <span class="material-symbols-outlined">mic</span>
+                            <span class="material-symbols-outlined">attach_file</span>
+                        </div>
+                        <button class="btn-generate" id="btnGenerate">
+                            <span>Generate Visualization</span>
+                            <span class="material-symbols-outlined">bolt</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Visualization -->
+            <section class="content-section" id="chartSection" style="display: none;">
+                <div class="section-header">
+                    <span class="section-label">Visual Inference</span>
+                    <h3 class="section-title">Data Visualization</h3>
+                </div>
+
+                <div class="loading-viz" id="loadingViz" style="display: none;">
+                    <div class="spinner-small"></div>
+                    <p>Generating visualization...</p>
+                </div>
+
+                <div class="error-viz" id="errorViz" style="display: none;"></div>
+
+                <div class="chart-container" id="chartContainer" style="display: none;">
+                    <canvas id="chart"></canvas>
+                </div>
+            </section>
+
+            <!-- Section 5: Data Filters & Adjustments -->
+            <section class="content-section" id="filterSection" style="display: none;">
+                <div class="section-header">
+                    <span class="section-label">Data Adjustment</span>
+                    <h3 class="section-title">Filter & Adjust Data</h3>
+                </div>
+                
+                <div class="filter-info">
+                    <p class="filter-status-text">
+                        Showing <span id="filteredRowCount">0</span> of <span id="totalFilterableRows">0</span> rows
+                    </p>
+                </div>
+
+                <div class="filter-search-container">
+                    <input type="text" id="filterSearchInput" class="filter-search-input" placeholder="Search columns...">
+                    <span class="material-symbols-outlined filter-search-icon">search</span>
+                </div>
+
+                <div id="filterPanelsContainer" class="filter-panels-container">
+                    <!-- Filter panels dynamically inserted here -->
+                </div>
+
+                <div id="noFiltersMessage" class="no-filters-message" style="display: none;">
+                    <p>Unable to generate filters for this dataset.</p>
+                </div>
+            </section>
+
+            <!-- Filter Modal -->
+            <div id="filterModalOverlay" class="filter-modal-overlay" style="display: none;"></div>
+            <div id="filterModal" class="filter-modal" style="display: none;">
+                <div class="filter-modal-header">
+                    <h3 id="filterModalTitle" class="filter-modal-title">Column Name</h3>
+                    <button id="filterModalClose" class="filter-modal-close">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <div id="filterModalContent" class="filter-modal-content">
+                    <!-- Filter content dynamically inserted here -->
+                </div>
+                <div class="filter-modal-footer">
+                    <button id="filterModalApply" class="btn-apply-filter">Apply Filter</button>
+                    <button id="filterModalClear" class="btn-clear-filter">Clear</button>
+                    <button id="filterModalClose2" class="btn-cancel-filter">Close</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
